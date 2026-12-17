@@ -113,7 +113,7 @@ class TestVariant : public Ariadne::Testing::ContextFixture {
 
     void test_result_categories() {
         std::array<int, 32u> values{};
-        for (const auto code : {Alternative<0u>::code(), Alternative<16u>::code(), Alternative<31u>::code()}) {
+        for (const auto code: {Alternative<0u>::code(), Alternative<16u>::code(), Alternative<31u>::code()}) {
             const auto variant = make_variant(code, std::make_index_sequence<32u>());
             const auto index_of = [](TestCode c) { return static_cast<std::size_t>((static_cast<int>(c) + 41) / 3); };
             const auto reference_visitor = [&](auto alternative) -> int& {

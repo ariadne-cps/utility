@@ -518,7 +518,7 @@ decltype(auto) coded_visit(V& v, C code) {
  *  behaviour remain the same as for the switch overloads.
  */
 template<class V, class C, class T, class... TS>
-    requires (sizeof...(TS) >= 17u)
+    requires(sizeof...(TS) >= 17u)
 decltype(auto) coded_visit(V& v, C code) {
     static_assert(((T::code() != TS::code()) && ...), "Duplicate CodedVariant alternative code");
     if (code == T::code()) {
