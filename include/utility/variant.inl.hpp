@@ -510,6 +510,23 @@ decltype(auto) coded_visit(V& v, C code) {
     }
 }
 
+/** @brief Visit a code-tagged variant with more than seventeen alternatives.
+ *  @details Peel off one alternative at a time until the existing switch
+ *  implementation can handle the remaining alternatives. This preserves
+ *  its fast path for small variants without imposing a fixed maximum arity.
+ *  The return type, reference category, void results and invalid-code
+ *  behaviour remain the same as for the switch overloads.
+ */
+template<class V, class C, class T, class... TS>
+    requires (sizeof...(TS) >= 17u)
+decltype(auto) coded_visit(V& v, C code) {
+    static_assert(((T::code() != TS::code()) && ...), "Duplicate CodedVariant alternative code");
+    if (code == T::code()) {
+        return v(T());
+    }
+    return coded_visit<V, C, TS...>(v, code);
+}
+
 template<class C, class... TS>
 template<class V>
 inline decltype(auto) CodedVariant<C, TS...>::accept(const V& v) const {
