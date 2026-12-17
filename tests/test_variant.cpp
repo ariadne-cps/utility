@@ -36,7 +36,40 @@ using namespace Ariadne;
 
 namespace {
 
-enum class TestCode : int {};
+enum class TestCode : int {
+    C0 = -41,
+    C1 = -38,
+    C2 = -35,
+    C3 = -32,
+    C4 = -29,
+    C5 = -26,
+    C6 = -23,
+    C7 = -20,
+    C8 = -17,
+    C9 = -14,
+    C10 = -11,
+    C11 = -8,
+    C12 = -5,
+    C13 = -2,
+    C14 = 1,
+    C15 = 4,
+    C16 = 7,
+    C17 = 10,
+    C18 = 13,
+    C19 = 16,
+    C20 = 19,
+    C21 = 22,
+    C22 = 25,
+    C23 = 28,
+    C24 = 31,
+    C25 = 34,
+    C26 = 37,
+    C27 = 40,
+    C28 = 43,
+    C29 = 46,
+    C30 = 49,
+    C31 = 52
+};
 
 template<std::size_t I>
 struct Alternative {
