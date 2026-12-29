@@ -41,10 +41,6 @@ To the best of our knowledge and ability, the scientific methods used in Ariadne
 
 ## Contribution guidelines
 
-Keep changes compatible with C++20, follow the repository's formatting conventions, update the relevant Doxygen documentation and scientific references, and run the C++ tests:
+If you would like to contribute to Ariadne Utility, please contact the developer:
 
-```sh
-cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-debug --parallel --target tests
-ctest --test-dir build-debug --output-on-failure
-```
+- Luca Geretti <luca.geretti@univr.it>
