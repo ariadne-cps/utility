@@ -23,7 +23,11 @@
  */
 
 /** @file utility/iterator.hpp
- *  @brief Iterator support, similar to Boost's iterator package.
+ *  @brief Iterator support using a facade over core operations.
+ *  @details The design is similar to Boost.Iterator's iterator facade,
+ *  documented by Abrahams, Siek and Witt \cite AbrahamsSiekWitt2006.
+ *  Ariadne supplies its own forward and random-access traversal facades,
+ *  without a Boost dependency.
  */
 
 #ifndef ARIADNE_UTILITY_ITERATOR_HPP

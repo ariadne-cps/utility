@@ -84,7 +84,7 @@ namespace Ariadne {
 using std::istream;
 using std::ostream;
 
-/*! \brief A statically-allocated binary word of fixed maximum length.
+/*! \brief A dynamically sized binary word stored in a standard vector.
  */
 class BinaryWord : public std::vector<bool> {
   private:
@@ -116,7 +116,8 @@ class BinaryWord : public std::vector<bool> {
     //! \brief true if this word is a prefix of the other word \a b.
     bool is_prefix(const BinaryWord& b) const;
 
-    //! \brief true if the word is a subword of the other word.
+    //! \brief Test whether the word occurs contiguously in the other word.
+    //! \details Compare at each possible starting position by direct scanning.
     bool is_subword(const BinaryWord& b) const;
 
     //! \brief appends the binary symbol \a binarySymbol
