@@ -10,56 +10,41 @@
 
 Ariadne Utility is a small, independently usable C++20 utility library used by Ariadne projects. Although independently maintained, this repository is also part of the [Ariadne repository structure](https://github.com/ariadne-cps/ariadne/blob/main/doc/structure.md).
 
+
+## Features
+
+- Generic containers, ranges, iterators and type utilities support reusable C++ code.
+- A least-recently-used cache stores a bounded number of labelled values.
+- Uniform real and integer randomisers use the standard C++ pseudorandom engine.
+- Command-line parsing, timing and stack-trace utilities support application development.
+
+## Dependencies
+
+- A C++20 compiler, CMake and Git are required.
+- [Ariadne Build](https://github.com/ariadne-cps/build) supplies the shared CMake infrastructure; CMake initializes the required submodules.
+- [Ariadne Testing](https://github.com/ariadne-cps/testing) is used only for tests, not by the production library.
+- Doxygen is optional for generating API documentation.
+
 ## Build
 
-Clone the repository together with its Git submodules:
-
-```bash
-git clone --recurse-submodules https://github.com/ariadne-cps/utility.git
+```sh
+git clone https://github.com/ariadne-cps/utility.git
 cd utility
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --parallel --target ariadne-utility
 cmake --install build-release --prefix install
 ```
 
-A C++20 compiler and CMake are required.
+## Scientific methods and attribution
 
-## Tests
+To the best of our knowledge and ability, the scientific methods used in Ariadne Utility, together with their origins in the scientific literature, are documented in the corresponding Doxygen source code documentation. We distinguish established methods from local implementations and methods supplied by external libraries, and welcome corrections and additional references.
 
-Build and run the C++ tests independently in Debug mode:
+## Contribution guidelines
 
-```bash
+Keep changes compatible with C++20, follow the repository's formatting conventions, update the relevant Doxygen documentation and scientific references, and run the C++ tests:
+
+```sh
 cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build-debug --parallel --target tests
 ctest --test-dir build-debug --output-on-failure
 ```
-
-## Sanitizers
-
-The Sanitizers workflow runs two separate Debug builds on Ubuntu with Clang:
-ThreadSanitizer for data races and AddressSanitizer + UndefinedBehaviorSanitizer
-for memory errors and undefined behavior.
-
-## Coverage
-
-Configure a separate Debug build with coverage enabled:
-
-```bash
-mkdir build-coverage
-cd build-coverage
-cmake .. -DCMAKE_BUILD_TYPE=Debug -DCOVERAGE=ON
-cmake --build . --parallel --target coverage
-```
-
-On Ubuntu coverage is generated with GCC/lcov. On macOS it is generated with AppleClang/LLVM coverage tools.
-
-## Testing dependency
-
-The pinned `testing` submodule is used only for standalone tests. The
-production `utility` interface and `ariadne-utility` library do not link
-against or install Testing. The compilation root selects the active Testing
-checkout, whose Build gitlink must match the production Build commit.
-
-The common setup is provided by `ariadne_setup_module(utility)` in the pinned
-Ariadne Build submodule. CMake verifies the Build gitlink paths before setup;
-reconfigurations reuse successful checks when the relevant gitlinks are unchanged.

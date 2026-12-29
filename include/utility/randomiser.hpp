@@ -35,7 +35,16 @@
 
 namespace Ariadne {
 
-/** @brief Owner of the random-number engine shared by randomisers. */
+/** @brief Owner of the random-number engine shared by randomisers.
+ *  @details The engine is the standard C++ MT19937 implementation of the
+ *  Mersenne Twister introduced by M. Matsumoto and T. Nishimura,
+ *  "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform
+ *  Pseudo-Random Number Generator", ACM Transactions on Modeling and
+ *  Computer Simulation 8(1), 3-30 (1998),
+ *  [DOI: 10.1145/272991.272995](https://doi.org/10.1145/272991.272995).
+ *  Ariadne delegates the generator algorithm to std::mt19937 and supplies
+ *  its own seed initialization and distribution wrappers.
+ */
 class RandomGenerator {
   public:
     /** @brief Construct a \c RandomGenerator with the specified characteristics. */

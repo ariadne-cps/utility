@@ -38,6 +38,14 @@ namespace Ariadne {
 using std::size_t;
 
 //! \brief A Least Recently Used cache for holding a limited number of commonly-accessed objects of type \a V indexed by a label \a L
+//! \details For the classical LRU policy and its analysis as a stack algorithm,
+//! see R. L. Mattson, J. Gecsei, D. R. Slutz and I. L. Traiger,
+//! "Evaluation techniques for storage hierarchies", IBM Systems Journal
+//! 9(2), 78-117 (1970),
+//! [DOI: 10.1147/sj.92.0078](https://doi.org/10.1147/sj.92.0078).
+//! This implementation maintains explicit recency ranks in a map and
+//! scans the entries on access or insertion; it does not implement the
+//! paper's storage-hierarchy evaluation algorithm.
 template<class L, class V>
 class LRUCache {
   private:
