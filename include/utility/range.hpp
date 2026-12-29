@@ -49,7 +49,8 @@ class Range {
     size_t start() const { return this->_start; }
     /** @brief Return the exclusive upper index of the range. */
     size_t stop() const { return this->_stop; }
-    size_t stride() const { return 1u; }        //!< Always equal to \a 1.
+    /** @brief Return the stride, always equal to \a 1. */
+    size_t stride() const { return 1u; }
 };
 inline Range range(size_t stop) { return Range(0u, stop); }                  //!< \relates Range
 inline Range range(size_t start, size_t stop) { return Range(start, stop); } //!< \relates Range
