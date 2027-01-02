@@ -23,6 +23,7 @@
  */
 
 #include "utility/container.hpp"
+#include "utility/functional.hpp"
 
 #include "ariadne-testing.hpp"
 
@@ -72,6 +73,21 @@ class TestContainer : public Ariadne::Testing::ContextFixture {
         ARIADNE_TESTING_PROVE(l.at(0) == 1 and l.at(1) == 3 and l.at(2) == 5);
     }
 
+    void test_elementwise() {
+        List<int> values = {1, 2, 3};
+        List<int> offsets = {4, 5, 6};
+        auto unary = elementwise([](int x) { return 2 * x; }, values);
+        auto binary = elementwise([](int x, int y) { return x + y; }, values, offsets);
+        ARIADNE_TESTING_EXPECT_EQUAL(unary.size(), values.size());
+        ARIADNE_TESTING_EXPECT_EQUAL(unary.at(0), 2);
+        ARIADNE_TESTING_EXPECT_EQUAL(unary.at(1), 4);
+        ARIADNE_TESTING_EXPECT_EQUAL(unary.at(2), 6);
+        ARIADNE_TESTING_EXPECT_EQUAL(binary.size(), values.size());
+        ARIADNE_TESTING_EXPECT_EQUAL(binary.at(0), 5);
+        ARIADNE_TESTING_EXPECT_EQUAL(binary.at(1), 7);
+        ARIADNE_TESTING_EXPECT_EQUAL(binary.at(2), 9);
+    }
+
     void test_print_vector() {
         std::vector<int> empty_int;
         std::vector<int> nonempty_int = {1};
@@ -94,6 +110,7 @@ int main(int argc, char** argv) {
     ARIADNE_TESTING_ADD_TEST(TestContainer, test_map_convert);
     ARIADNE_TESTING_ADD_TEST(TestContainer, test_map_restrict_keys);
     ARIADNE_TESTING_ADD_TEST(TestContainer, test_make_list_of_set);
+    ARIADNE_TESTING_ADD_TEST(TestContainer, test_elementwise);
     ARIADNE_TESTING_ADD_TEST_NO_THROW(TestContainer, test_print_vector);
     return ARIADNE_TESTING_RUN_TESTS_WITH_ARGS(argc, argv);
 }
